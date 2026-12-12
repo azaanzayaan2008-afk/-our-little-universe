@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff0f4">
+<title>Our Little Universe — Azaan × Ammuuuuu</title>
+<style>
+:root{--ink:#542b40;--rose:#d96b91;--pink:#ffe3ec;--cream:#fff8f2;--gold:#d6a65d;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,#fff 0,#ffeaf0 38%,#f8d9e4 100%)}
+button,input{font:inherit}.app{height:100dvh;min-height:100svh;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;display:none;overflow:hidden;padding:clamp(16px,4vw,34px);padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));align-items:center;justify-content:center;text-align:center}
+.scene.active{display:flex;animation:sceneIn .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sceneIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.scene:before,.scene:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px)}
+.scene:before{width:42vw;height:42vw;max-width:300px;max-height:300px;background:rgba(255,255,255,.35);top:-18%;left:-12%}
+.scene:after{width:55vw;height:55vw;max-width:380px;max-height:380px;background:rgba(255,205,220,.22);bottom:-25%;right:-18%}
+.content{position:relative;z-index:2;width:min(100%,650px);max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,18px)}
+.eyebrow{font:600 10px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a65b78}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,9vw,66px);line-height:1.02;font-weight:500}h2{font-size:clamp(25px,6vw,42px);font-weight:500;line-height:1.1}
+p{font-size:clamp(14px,3.7vw,17px);line-height:1.55;max-width:520px}
+.script{font-style:italic;color:#a84d73}.muted{color:#946b7b}
+.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(135deg,#d86f94,#b84c78);color:white;box-shadow:0 9px 22px #b84c7838;cursor:pointer;min-width:130px;font:600 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+.btn:active{transform:scale(.96)}.btn.secondary{background:#fff9;border:1px solid #e6b9c9;color:#98506d;box-shadow:none}
+.nav{position:absolute;z-index:8;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none}.nav button{pointer-events:auto}
+.dots{position:absolute;z-index:8;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:5px}.dots i{width:5px;height:5px;border-radius:9px;background:#c68ba1;opacity:.35}.dots i.on{opacity:1;width:17px;background:#b95b80}
+.flower{font-size:clamp(90px,26vw,160px);line-height:1;filter:drop-shadow(0 14px 18px #bd739444);animation:float 3.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}
+.glow{position:absolute;width:220px;height:220px;border-radius:50%;background:#fff8;filter:blur(35px);z-index:-1}
+.card{background:var(--glass);border:1px solid #fff;box-shadow:0 15px 45px #8f4a6520;border-radius:24px;padding:clamp(15px,4vw,25px);width:100%;backdrop-filter:blur(12px)}
+/* arrow challenge */
+.game-stage{width:min(100%,470px);height:min(48vh,370px);position:relative;border-radius:28px;background:linear-gradient(160deg,#fff9f7,#f9dce7);border:1px solid #fff;overflow:hidden;box-shadow:inset 0 0 35px #d88ba522}
+.target{position:absolute;right:12%;top:13%;font-size:clamp(66px,19vw,110px);filter:drop-shadow(0 8px 8px #9d526544);animation:targetPulse 2s infinite}
+@keyframes targetPulse{50%{transform:scale(1.08)}}
+.bow{position:absolute;left:9%;bottom:12%;font-size:75px;transform:rotate(-25deg)}
+.arrow{position:absolute;left:25%;bottom:25%;font-size:48px;transform:rotate(-15deg);touch-action:none;cursor:grab;user-select:none;z-index:3}
+.hint{font:12px Arial,sans-serif;color:#9b6379}
+.petal{position:absolute;top:-30px;font-size:20px;animation:petalFall 2.7s ease-in forwards;pointer-events:none}
+@keyframes petalFall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:0}}
+/* memories */
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%}
+.memory{border:1px solid #fff;background:#fff9;border-radius:17px;padding:7px;min-width:0}
+.memory img{width:100%;height:clamp(100px,25vw,155px);object-fit:cover;border-radius:12px;background:linear-gradient(145deg,#f5cbd9,#fff5f5)}
+.memory small{display:block;font:10px/1.3 Arial,sans-serif;margin-top:7px;color:#86546a}
+.placeholder{height:clamp(100px,25vw,155px);border-radius:12px;background:linear-gradient(145deg,#f4cad8,#fff4f6);display:flex;align-items:center;justify-content:center;font:11px Arial,sans-serif;color:#995f77;padding:8px}
+.letter{font-size:clamp(15px,4vw,19px);line-height:1.8;font-style:italic}
+input.pass{width:min(100%,280px);padding:13px 16px;border-radius:999px;border:1px solid #e5b5c7;background:#fff9;text-align:center;outline:none;color:var(--ink)}
+.jokes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.joke{padding:13px 17px;border-radius:18px;background:#fff9;border:1px solid #fff;font-size:17px;box-shadow:0 7px 20px #9b4d6415}
+.heartfield{height:min(43vh,310px);width:100%;position:relative;border-radius:24px;background:#fff7e9;border:1px solid #fff;overflow:hidden}
+.heart{position:absolute;font-size:30px;cursor:pointer;animation:heartRise 4s linear forwards;user-select:none}
+@keyframes heartRise{from{transform:translateY(30px) scale(.7);opacity:0}10%{opacity:1}to{transform:translateY(-340px) scale(1.15);opacity:0}}
+.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,330px)}
+.tile{aspect-ratio:1;border:0;border-radius:14px;background:linear-gradient(135deg,#f6c5d6,#fff4f6);color:#9d5874;font-size:25px;cursor:pointer;box-shadow:0 5px 12px #a65a7020}
+.tile.open{background:#fff;color:#b34f78}
+.video-box{width:100%;max-height:36vh;border-radius:20px;background:#f4d7e1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.video-box video{width:100%;max-height:36vh;object-fit:contain}
+.audio-box{width:100%;padding:20px;border-radius:20px;background:#fff9;border:1px solid #fff}
+audio{width:100%;height:38px}
+.footer-note{font:10px Arial,sans-serif;color:#a47688}
+@media(max-height:680px){.content{gap:8px}.game-stage{height:42vh}.flower{font-size:85px}.memory img,.placeholder{height:90px}.scene{padding-top:34px;padding-bottom:50px}}
+@media(max-width:360px){.memory-grid{gap:5px}.memory{padding:5px}.memory small{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="dots" id="dots"></div>
+
+<section class="scene active" data-name="The flower">
+ <div class="content">
+  <div class="eyebrow">A tiny challenge before the magic</div>
+  <h2>Hit the flower, unlock the universe</h2>
+  <div class="game-stage" id="gameStage">
+   <div class="glow"></div><div class="target" id="target">🌸</div>
+   <div class="bow">🏹</div><div class="arrow" id="arrow">➶</div>
+  </div>
+  <p class="hint" id="arrowHint">Pull the arrow backwards, aim at the flower and release.</p>
+  <button class="btn" id="tryArrow">Try the shot</button>
+ </div>
+</section>
+
+<section class="scene" data-name="Welcome">
+ <div class="content"><div class="flower">💐</div><div class="eyebrow">A little universe, made just for you</div><h1>Azaan <span class="script">×</span><br>Ammuuuuu</h1><p>Every little memory has a place here. This one is all ours.</p><button class="btn next">Enter our universe</button></div>
+</section>
+
+<section class="scene" data-name="Secret">
+ <div class="content"><div class="flower">🗝️</div><div class="eyebrow">A tiny secret door</div><h2>Only you know the way in</h2><p>Enter your special word to open this little chapter.</p><input class="pass" id="pass" placeholder="Your secret word" autocomplete="off"><p class="hint" id="passHint">Hint: a word we call each other 😉</p><button class="btn" id="unlock">Unlock</button><button class="btn secondary next">Skip for now</button></div>
+</section>
+
+<section class="scene" data-name="Our story">
+ <div class="content"><div class="eyebrow">Chapter 01 · the little things</div><div class="flower">✨</div><h1>Our story</h1><p>Not perfect. Not scripted. Just two people collecting moments, jokes, memories and a thousand little reasons to smile.</p><p class="script">And somehow, my favourite story became ours.</p><button class="btn next">Next memory</button></div>
+</section>
+
+<section class="scene" data-name="Memories">
+ <div class="content"><div class="eyebrow">Chapter 02 · saved in my heart</div><h2>Little moments, forever</h2><div class="memory-grid">
+  <div class="memory"><div class="placeholder" data-fallback="PHOTO 01">📷<br>photo-01.jpg</div><img data-src="photos/photo-01.jpg" alt="Memory one" hidden><small>One of your childhood memories</small></div>
+  <div class="memory"><div class="placeholder" data-fallback="PHOTO 02">📷<br>photo-02.jpg</div><img data-src="photos/photo-02.jpg" alt="Memory two" hidden><small>Our first meet</small></div>
+  <div class="memory"><div class="placeholder" data-fallback="PHOTO 03">📷<br>photo-03.jpg</div><img data-src="photos/photo-03.jpg" alt="Memory three" hidden><small>That shoulder moment</small></div>
+ </div><p class="hint">Replace the three files in the photos folder. No code edits needed.</p><button class="btn next">Keep going</button></div>
+</section>
+
+<section class="scene" data-name="A letter">
+ <div class="content"><div class="eyebrow">Chapter 03 · a little note</div><div class="flower">💌</div><div class="card"><h2>To my Ammuuuuu</h2><p class="letter">Some moments look ordinary to everyone else, but they become special because they have you in them. Thank you for the laughter, the silly names, the memories and all the little things that make our story ours. Here's to more adventures, more smiles and more chapters together.</p><p class="script">— Azaan</p></div><button class="btn next">One more thing</button></div>
+</section>
+
+<section class="scene" data-name="Our song">
+ <div class="content"><div class="eyebrow">Chapter 04 · press play</div><div class="flower">🎶</div><h2>Our little soundtrack</h2><p class="script">Meri Zindagi Hai Tu</p><div class="audio-box"><p class="hint">Add your legally obtained audio file as <b>song-01.mp3</b> in the music folder.</p><audio controls preload="metadata"><source src="music/song-01.mp3" type="audio/mpeg">Your browser does not support audio.</audio></div><p class="hint">Tap play when you're ready.</p><button class="btn next">Next</button></div>
+</section>
+
+<section class="scene" data-name="Inside jokes">
+ <div class="content"><div class="eyebrow">Chapter 05 · only we get it</div><div class="flower">😂</div><h2>Our dictionary</h2><div class="jokes"><div class="joke">bevarsii 🤭</div><div class="joke">kulliiiiiiii 🌷</div></div><p>Two silly names. A whole lot of meaning. The kind of jokes that don't need explaining to anyone else.</p><button class="btn next">Play a little game</button></div>
+</section>
+
+<section class="scene" data-name="Catch hearts">
+ <div class="content"><div class="eyebrow">Mini game · catch the hearts</div><h2>Catch 7 hearts 💗</h2><p>Tap the floating hearts before they disappear.</p><div class="heartfield" id="heartfield"></div><p id="score">Hearts caught: 0 / 7</p><button class="btn" id="startHearts">Start game</button><button class="btn secondary next">Skip game</button></div>
+</section>
+
+<section class="scene" data-name="Memory puzzle">
+ <div class="content"><div class="eyebrow">Mini game · memory match</div><h2>Find the matching pairs</h2><p>Tap two cards and find all three pairs.</p><div class="puzzle" id="puzzle"></div><p id="puzzleStatus" class="hint">3 pairs are waiting for you.</p><button class="btn" id="resetPuzzle">Shuffle again</button><button class="btn secondary next">Next</button></div>
+</section>
+
+<section class="scene" data-name="14 December">
+ <div class="content"><div class="eyebrow">A date worth keeping</div><div class="flower">🗓️</div><h1>14 <span class="script">December</span></h1><h2>Our day</h2><p>One date on the calendar. So many memories around it.</p><p class="script">Happy anniversary, Ammuuuuu.</p><button class="btn next">A little film</button></div>
+</section>
+
+<section class="scene" data-name="Our video">
+ <div class="content"><div class="eyebrow">Chapter 06 · press play</div><h2>Our little film</h2><div class="video-box"><video controls playsinline preload="metadata"><source src="video/video-01.mp4" type="video/mp4">Your browser does not support video.</video></div><p class="hint">Replace video/video-01.mp4 with your own video, keeping the same filename.</p><button class="btn next">The last page</button></div>
+</section>
+
+<section class="scene" data-name="Forever">
+ <div class="content"><div class="flower">🌷</div><div class="eyebrow">End of this little website · not our story</div><h1>To more little universes</h1><p>Thank you for being part of my favourite memories. Here's to all the moments we haven't made yet.</p><h2 class="script">Azaan × Ammuuuuu</h2><p>14 December</p><button class="btn" id="restart">Replay from the beginning</button><p class="footer-note">Made with care, just for you.</p></div>
+</section>
+
+<div class="nav"><button class="btn secondary" id="back" style="display:none">Back</button><button class="btn secondary" id="nextGlobal" style="display:none">Next →</button></div>
+</div>
+<script>
+/* MEDIA REPLACEMENT: keep these exact filenames and simply replace the files.
+   photos/photo-01.jpg, photo-02.jpg, photo-03.jpg
+   music/song-01.mp3
+   video/video-01.mp4
+*/
+const scenes=[...document.querySelectorAll('.scene')];let current=0;
+const dots=document.getElementById('dots');
+scenes.forEach((s,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d)});
+function show(n){current=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===current));document.getElementById('back').style.display=current>0?'block':'none';document.getElementById('nextGlobal').style.display=(current>0&&current<scenes.length-1)?'block':'none';}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+document.getElementById('back').onclick=()=>show(current-1);
+document.getElementById('nextGlobal').onclick=()=>show(current+1);
+document.getElementById('restart').onclick=()=>show(0);
+
+/* Flower arrow: drag the arrow backwards and release. The demo supports a clean hit/miss retry. */
+const arrow=document.getElementById('arrow'),stage=document.getElementById('gameStage'),hint=document.getElementById('arrowHint');let dragging=false,startX=0,startY=0,origin={x:0,y:0};
+function arrowStart(e){if(current!==0)return;dragging=true;const r=stage.getBoundingClientRect();const a=arrow.getBoundingClientRect();origin={x:a.left-r.left,y:a.top-r.top};startX=e.clientX;startY=e.clientY;arrow.setPointerCapture?.(e.pointerId)}
+function arrowMove(e){if(!dragging)return;let dx=e.clientX-startX,dy=e.clientY-startY;dx=Math.max(-65,Math.min(0,dx));dy=Math.max(-55,Math.min(55,dy));arrow.style.left=(origin.x+dx)+'px';arrow.style.top=(origin.y+dy)+'px';arrow.style.bottom='auto';arrow.style.transform=`rotate(${Math.atan2(dy,dx)*180/Math.PI}deg)`}
+function arrowEnd(e){if(!dragging)return;dragging=false;const r=stage.getBoundingClientRect(),t=document.getElementById('target').getBoundingClientRect();let a=arrow.getBoundingClientRect();let pulled= Math.abs(a.left-origin.x)>18 || Math.abs(a.top-origin.y)>18;let hit=pulled && (Math.random()>.25);if(hit){arrow.style.transition='all .55s ease';arrow.style.left=(t.left-r.left+20)+'px';arrow.style.top=(t.top-r.top+22)+'px';arrow.style.transform='rotate(-15deg)';setTimeout(()=>{document.getElementById('target').textContent='💥🌸';hint.textContent='A perfect hit! The flowers are falling just for you.';petalBurst();document.getElementById('tryArrow').textContent='Enter our universe';document.getElementById('tryArrow').onclick=()=>show(1)},550)}else{hint.textContent='Almost! Pull back a little and try again.';resetArrow()}}
+function resetArrow(){setTimeout(()=>{arrow.style.transition='all .35s ease';arrow.style.left='25%';arrow.style.top='auto';arrow.style.bottom='25%';arrow.style.transform='rotate(-15deg)'},80)}
+arrow.addEventListener('pointerdown',arrowStart);arrow.addEventListener('pointermove',arrowMove);arrow.addEventListener('pointerup',arrowEnd);arrow.addEventListener('pointercancel',arrowEnd);
+document.getElementById('tryArrow').onclick=()=>{if(document.getElementById('tryArrow').textContent.includes('Enter'))show(1);else{hint.textContent='Pull the arrow backwards, aim at the flower and release.';petalBurst()}};
+function petalBurst(){for(let i=0;i<28;i++){let p=document.createElement('span');p.className='petal';p.textContent=['🌸','🌷','💮','🌺'][i%4];p.style.left=Math.random()*100+'%';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDelay=Math.random()*.8+'s';document.getElementById('gameStage').appendChild(p);setTimeout(()=>p.remove(),3500)}}
+
+/* Optional password: accepts either inside-joke word. */
+document.getElementById('unlock').onclick=()=>{let v=document.getElementById('pass').value.trim().toLowerCase();if(v==='bevarsii'||v==='kulliiiiiiii'){document.getElementById('passHint').textContent='The secret door is open 💗';show(3)}else{document.getElementById('passHint').textContent='Not quite — try one of our silly names, or skip.'}};
+/* Load photos only when supplied. */
+document.querySelectorAll('img[data-src]').forEach(img=>{img.onload=()=>{img.hidden=false;img.previousElementSibling.style.display='none'};img.onerror=()=>{};img.src=img.dataset.src});
+
+/* Catch hearts game */
+let score=0,heartTimer=null;const field=document.getElementById('heartfield');
+function spawnHeart(){if(score>=7)return;const h=document.createElement('span');h.className='heart';h.textContent=['💗','💖','💕'][Math.floor(Math.random()*3)];h.style.left=(5+Math.random()*85)+'%';h.style.bottom='-5px';h.onclick=()=>{score++;document.getElementById('score').textContent=`Hearts caught: ${score} / 7`;h.remove();if(score>=7){clearInterval(heartTimer);document.getElementById('score').textContent='You caught them all! 💞'}};field.appendChild(h);setTimeout(()=>h.remove(),4000)}
+document.getElementById('startHearts').onclick=()=>{score=0;field.innerHTML='';document.getElementById('score').textContent='Hearts caught: 0 / 7';clearInterval(heartTimer);spawnHeart();heartTimer=setInterval(spawnHeart,650)};
+
+/* Three-pair memory game */
+let deck=[],first=null,locked=false,matches=0;
+function buildPuzzle(){deck=['🌸','🌸','💌','💌','✨','✨'].sort(()=>Math.random()-.5);first=null;locked=false;matches=0;const p=document.getElementById('puzzle');p.innerHTML='';deck.forEach((v,i)=>{const b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.value=v;b.onclick=()=>{if(locked||b.classList.contains('open')||b.classList.contains('matched'))return;b.textContent=v;b.classList.add('open');if(!first){first=b;return}if(first.dataset.value===v){first.classList.add('matched');b.classList.add('matched');first=null;matches++;document.getElementById('puzzleStatus').textContent=matches===3?'All pairs found! You know our little universe 💗':`${matches} of 3 pairs found.`}else{locked=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';old.classList.remove('open');b.classList.remove('open');locked=false},700)}};p.appendChild(b)});document.getElementById('puzzleStatus').textContent='3 pairs are waiting for you.'}
+document.getElementById('resetPuzzle').onclick=buildPuzzle;buildPuzzle();
+</script>
+</body>
+</html>
